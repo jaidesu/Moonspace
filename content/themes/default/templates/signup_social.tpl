@@ -35,22 +35,23 @@
                         </div>
                     {/if}
                     <div class="form-group">
-                        <label class="form-control-label">{__("First name")}</label>
+                        <label class="form-control-label">{__("First name (optional)")}</label>
                         <div class="input-group">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-user fa-fw"></i></span>
                             </div>
-                            <input name="first_name" type="text" class="form-control" value="{$user_profile->firstName}" required autofocus>
+                            <input name="first_name" type="text" class="form-control" value="{$user_profile->firstName}" autofocus>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-control-label">{__("Last name")}</label>
+                        <label class="form-control-label">{__("Last name (optional)")}</label>
                         <div class="input-group">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-user fa-fw"></i></span>
                             </div>
-                            <input name="last_name" type="text" class="form-control" value="{$user_profile->lastName}" required>
+                            <input name="last_name" type="text" class="form-control" value="{$user_profile->lastName}">
                         </div>
+                        <small class="form-text text-muted">{__("First and last name are optional. Without them, your profile shows your username")}</small>
                     </div>
                     <div class="form-group">
                         <label class="form-control-label">{__("Username")}</label>

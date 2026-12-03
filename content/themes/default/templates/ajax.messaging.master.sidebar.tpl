@@ -1,7 +1,7 @@
 <ul>
     {foreach $sidebar_friends as $_user}
         <li class="feeds-item">
-            <div class="data-container clickable small js_message-start" data-uid="{$_user['user_id']}" data-name="{if $system['show_usernames_enabled']}{$_user['user_name']}{else}{$_user['user_firstname']} {$_user['user_lastname']}{/if}" data-link="{$_user['user_name']}">
+            <div class="data-container clickable small js_message-start" data-uid="{$_user['user_id']}" data-name="{$_user|display_name}" data-link="{$_user['user_name']}">
                 <div class="data-avatar">
                     <img src="{$_user['user_picture']}" alt="">
                 </div>
@@ -11,7 +11,7 @@
                     </div>
                     <div>
                         <strong>
-                            {if $system['show_usernames_enabled']}{$_user['user_name']}{else}{$_user['user_firstname']} {$_user['user_lastname']}{/if}
+                            {$_user|display_name}
                         </strong>
                         {if $system['chat_status_enabled'] && !$_user['user_is_online']}
                             <br>

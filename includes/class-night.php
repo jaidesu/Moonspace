@@ -134,7 +134,7 @@ class Night
         $get_answers = $db->query(sprintf("SELECT a.answer_id, a.answer, a.created_at, u.user_id, u.user_name, u.user_firstname, u.user_lastname, u.user_gender, u.user_picture, u.user_verified FROM night_answers a INNER JOIN users u ON a.user_id = u.user_id WHERE a.night_date = %s AND u.user_banned = '0'%s ORDER BY a.created_at DESC LIMIT %s", secure($night_date), $where_blocks, self::ANSWERS_LIMIT)) or _error("SQL_ERROR_THROWEN");
         while ($answer = $get_answers->fetch_assoc()) {
             $answer['user_picture'] = get_picture($answer['user_picture'], $answer['user_gender']);
-            $answer['name'] = ($system['show_usernames_enabled']) ? $answer['user_name'] : $answer['user_firstname'] . " " . $answer['user_lastname'];
+            $answer['name'] = get_user_display_name($answer);
             $answer['is_mine'] = ($answer['user_id'] == $this->user->_data['user_id']);
             $answers[] = $answer;
         }

@@ -400,6 +400,113 @@ function valid_name($name)
 
 
 /**
+ * clean_user_name
+ *
+ * Nome ou sobrenome sem espaços nas pontas ('' quando não preenchido)
+ *
+ * @param string|null $name
+ * @return string
+ */
+function clean_user_name($name)
+{
+    $name = (string) $name;
+    return is_empty($name) ? '' : trim($name);
+}
+
+
+/**
+ * validate_user_names
+ *
+ * No Moonspace nome e sobrenome são opcionais: a pessoa pode usar só o nome de usuário,
+ * só o primeiro nome, ou nome e sobrenome. Valida apenas o que foi preenchido.
+ *
+ * @param string $firstname
+ * @param string $lastname
+ * @return void
+ * @throws Exception
+ */
+function validate_user_names($firstname, $lastname)
+{
+    global $system;
+    $min_length = $system['name_min_length'];
+    if (!is_empty($firstname)) {
+        if (!valid_name($firstname)) {
+            throw new Exception(__("First name contains invalid characters"));
+        }
+        if (strlen(trim($firstname)) < $min_length) {
+            throw new Exception(__("First name must be at least") . " " . $min_length . " " . __("characters long. Please try another"));
+        }
+    }
+    if (!is_empty($lastname)) {
+        if (is_empty($firstname)) {
+            throw new Exception(__("To use a last name, please also fill in your first name"));
+        }
+        if (!valid_name($lastname)) {
+            throw new Exception(__("Last name contains invalid characters"));
+        }
+        if (strlen(trim($lastname)) < $min_length) {
+            throw new Exception(__("Last name must be at least") . " " . $min_length . " " . __("characters long. Please try another"));
+        }
+    }
+}
+
+
+/**
+ * get_user_fullname
+ *
+ * Nome completo da pessoa ("Nome Sobrenome", só "Nome") ou, sem nome, o nome de usuário
+ *
+ * @param array|object $user    linha com user_firstname, user_lastname e user_name
+ * @return string
+ */
+function get_user_fullname($user)
+{
+    $user = (array) $user;
+    $name = trim(trim((string) ($user['user_firstname'] ?? '')) . " " . trim((string) ($user['user_lastname'] ?? '')));
+    return ($name !== '') ? $name : (string) ($user['user_name'] ?? '');
+}
+
+
+/**
+ * get_user_display_name
+ *
+ * Nome mostrado no site: o nome de usuário se o admin ativou "mostrar nomes de usuário",
+ * senão o nome completo (ou o nome de usuário, para quem não informou nome)
+ *
+ * @param array|object $user
+ * @return string
+ */
+function get_user_display_name($user)
+{
+    global $system;
+    $user = (array) $user;
+    if ($system['show_usernames_enabled']) {
+        return (string) ($user['user_name'] ?? '');
+    }
+    return get_user_fullname($user);
+}
+
+
+/**
+ * get_user_short_name
+ *
+ * Primeiro nome (para listas curtas como "digitando...", "visto por") ou, sem nome, o nome de usuário
+ *
+ * @param array|object $user
+ * @return string
+ */
+function get_user_short_name($user)
+{
+    global $system;
+    $user = (array) $user;
+    if (!$system['show_usernames_enabled'] && !is_empty($user['user_firstname'] ?? '')) {
+        return trim($user['user_firstname']);
+    }
+    return (string) ($user['user_name'] ?? '');
+}
+
+
+/**
  * valid_extension
  * 
  * @param string $extension

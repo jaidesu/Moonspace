@@ -434,13 +434,17 @@
                                 
                                 <div class="row">
                                     <div class="form-group col-md-6">
-                                        <label class="form-control-label">{__("First Name")}</label>
+                                        <label class="form-control-label">{__("First name (optional)")}</label>
                                         <input type="text" class="form-control" name="firstname" value="{$user->_data['user_firstname']}">
                                     </div>
 
                                     <div class="form-group col-md-6">
-                                        <label class="form-control-label">{__("Last Name")}</label>
+                                        <label class="form-control-label">{__("Last name (optional)")}</label>
                                         <input type="text" class="form-control" name="lastname" value="{$user->_data['user_lastname']}">
+                                    </div>
+
+                                    <div class="col-12 mt-n2 mb-3">
+                                        <small class="form-text text-muted">{__("First and last name are optional. Without them, your profile shows your username")}</small>
                                     </div>
 
                                     <div class="form-group col-md-6">
@@ -1892,7 +1896,7 @@
                                                     {if $invitation_code['used']}
                                                         <a target="_blank" href="{$system['system_url']}/{$invitation_code['user_name']}">
                                                             <img class="tbl-image" src="{$invitation_code['user_picture']}">
-                                                            {$invitation_code['user_firstname']} {$invitation_code['user_lastname']}
+                                                            {$invitation_code|fullname}
                                                         </a>
                                                     {/if}
                                                 </td>

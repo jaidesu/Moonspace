@@ -279,7 +279,7 @@
                                                     {if $system['show_usernames_enabled']}
                                                         {$_member['user_name']}
                                                     {else}
-                                                        {$_member['user_firstname']} {$_member['user_lastname']}
+                                                        {$_member|fullname}
                                                     {/if}
                                                 </div>
                                             </a>

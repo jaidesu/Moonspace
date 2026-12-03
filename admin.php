@@ -713,7 +713,7 @@ try {
 					$smarty->assign('data', $data);
 
 					// page header
-					page_header($control_panel['title'] . " &rsaquo; " . __("Users") . " &rsaquo; " . $data['user_firstname'] . " " . $data['user_lastname']);
+					page_header($control_panel['title'] . " &rsaquo; " . __("Users") . " &rsaquo; " . get_user_fullname($data));
 					break;
 
 				default:
@@ -754,7 +754,7 @@ try {
 								/* user */
 								$row['post_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 								$row['post_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-								$row['post_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+								$row['post_author_name'] = get_user_display_name($row);
 							} else {
 								/* page */
 								$row['post_author_picture'] = get_picture($row['page_picture'], "page");
@@ -792,7 +792,7 @@ try {
 								/* user */
 								$row['post_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 								$row['post_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-								$row['post_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+								$row['post_author_name'] = get_user_display_name($row);
 							} else {
 								/* page */
 								$row['post_author_picture'] = get_picture($row['page_picture'], "page");
@@ -1242,7 +1242,7 @@ try {
 							$row['article_title_url'] = get_url_text(html_entity_decode($row['title'], ENT_QUOTES));
 							$row['article_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 							$row['article_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-							$row['article_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+							$row['article_author_name'] = get_user_display_name($row);
 							$rows[] = $row;
 						}
 					}
@@ -1271,7 +1271,7 @@ try {
 							$row['article_title_url'] = get_url_text(html_entity_decode($row['title'], ENT_QUOTES));
 							$row['article_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 							$row['article_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-							$row['article_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+							$row['article_author_name'] = get_user_display_name($row);
 							$rows[] = $row;
 						}
 					}
@@ -1659,7 +1659,7 @@ try {
 							$row['thread_title_url'] = get_url_text(html_entity_decode($row['title'], ENT_QUOTES));
 							$row['thread_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 							$row['thread_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-							$row['thread_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+							$row['thread_author_name'] = get_user_display_name($row);
 							$rows[] = $row;
 						}
 					}
@@ -1688,7 +1688,7 @@ try {
 							$row['thread_title_url'] = get_url_text(html_entity_decode($row['title'], ENT_QUOTES));
 							$row['thread_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 							$row['thread_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-							$row['thread_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+							$row['thread_author_name'] = get_user_display_name($row);
 							$rows[] = $row;
 						}
 					}
@@ -1717,7 +1717,7 @@ try {
 							$row['thread_title_url'] = get_url_text(html_entity_decode($row['title'], ENT_QUOTES));
 							$row['reply_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 							$row['reply_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-							$row['reply_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+							$row['reply_author_name'] = get_user_display_name($row);
 							$rows[] = $row;
 						}
 					}
@@ -1746,7 +1746,7 @@ try {
 							$row['thread_title_url'] = get_url_text(html_entity_decode($row['title'], ENT_QUOTES));
 							$row['reply_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 							$row['reply_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-							$row['reply_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+							$row['reply_author_name'] = get_user_display_name($row);
 							$rows[] = $row;
 						}
 					}
@@ -2379,7 +2379,7 @@ try {
 						while ($row = $get_rows->fetch_assoc()) {
 							$row['post_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 							$row['post_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-							$row['post_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+							$row['post_author_name'] = get_user_display_name($row);
 							$rows[] = $row;
 						}
 					}
@@ -2407,7 +2407,7 @@ try {
 						while ($row = $get_rows->fetch_assoc()) {
 							$row['post_author_picture'] = get_picture($row['user_picture'], $row['user_gender']);
 							$row['post_author_url'] = $system['system_url'] . '/' . $row['user_name'];
-							$row['post_author_name'] = ($system['show_usernames_enabled']) ? $row['user_name'] : $row['user_firstname'] . " " . $row['user_lastname'];
+							$row['post_author_name'] = get_user_display_name($row);
 							$rows[] = $row;
 						}
 					}

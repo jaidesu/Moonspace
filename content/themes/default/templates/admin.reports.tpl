@@ -28,7 +28,7 @@
                                 {if $row['node_type'] == "user"}
                                     <a target="_blank" href="{$system['system_url']}/{$row['node']['user_name']}">
                                         <img class="tbl-image" src="{$row['node']['user_picture']}">
-                                        {if $system['show_usernames_enabled']}{$row['node']['user_name']}{else}{$row['node']['user_firstname']} {$row['node']['user_lastname']}{/if}
+                                        {$row['node']|display_name}
                                     </a>
                                 {elseif $row['node_type'] == "page"}
                                     <a target="_blank" href="{$system['system_url']}/pages/{$row['node']['page_name']}">
@@ -69,7 +69,7 @@
                             <td>
                                 <a target="_blank" href="{$system['system_url']}/{$row['user_name']}">
                                     <img class="tbl-image" src="{$row['user_picture']}">
-                                    {if $system['show_usernames_enabled']}{$row['user_name']}{else}{$row['user_firstname']} {$row['user_lastname']}{/if}
+                                    {$row|display_name}
                                 </a>
                             </td>
 

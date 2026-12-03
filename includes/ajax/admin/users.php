@@ -125,26 +125,10 @@ try {
 			if (!$user_info) {
 				throw new Exception(__("This account not exist"));
 			}
-			/* validate firstname */
-			if (is_empty($_POST['user_firstname'])) {
-				throw new Exception(__("You must enter first name"));
-			}
-			if (!valid_name($_POST['user_firstname'])) {
-				throw new Exception(__("First name contains invalid characters"));
-			}
-			if (strlen($_POST['user_firstname']) < 3) {
-				throw new Exception(__("First name must be at least 3 characters long. Please try another"));
-			}
-			/* validate lastname */
-			if (is_empty($_POST['user_lastname'])) {
-				throw new Exception(__("You must enter last name"));
-			}
-			if (!valid_name($_POST['user_lastname'])) {
-				throw new Exception(__("Last name contains invalid characters"));
-			}
-			if (strlen($_POST['user_lastname']) < 3) {
-				throw new Exception(__("Last name must be at least 3 characters long. Please try another"));
-			}
+			/* validate names (optional: without them the profile shows the username) */
+			$_POST['user_firstname'] = clean_user_name($_POST['user_firstname']);
+			$_POST['user_lastname'] = clean_user_name($_POST['user_lastname']);
+			validate_user_names($_POST['user_firstname'], $_POST['user_lastname']);
 			/* validate gender */
 			if (!$user->check_gender($_POST['user_gender'])) {
 				throw new Exception(__("Please select a valid gender"));

@@ -25,7 +25,7 @@
             </div>
             <div>
                 <!-- message -->
-                <button type="button" class="btn btn-sm btn-primary rounded-pill js_message-start" data-uid="{$candidate['user_id']}" data-name="{if $system['show_usernames_enabled']}{$candidate['user_name']}{else}{$candidate['user_firstname']} {$candidate['user_lastname']}{/if}" data-link="{$candidate['user_name']}">
+                <button type="button" class="btn btn-sm btn-primary rounded-pill js_message-start" data-uid="{$candidate['user_id']}" data-name="{$candidate|display_name}" data-link="{$candidate['user_name']}">
                     <i class="fa fa-comments mr5"></i>{__("Message")}
                 </button>
                 <!-- message -->

@@ -105,7 +105,7 @@
                         <div class="input-group-prepend">
                             <span class="input-group-text"><i class="fas fa-user fa-fw"></i></span>
                         </div>
-                        <input name="first_name" type="text" class="form-control" placeholder='{__("First name")}' required>
+                        <input name="first_name" type="text" class="form-control" placeholder='{__("First name (optional)")}'>
                     </div>
                 </div>
                 <div class="form-group">
@@ -113,8 +113,9 @@
                         <div class="input-group-prepend">
                             <span class="input-group-text"><i class="fas fa-user fa-fw"></i></span>
                         </div>
-                        <input name="last_name" type="text" class="form-control" placeholder='{__("Last name")}' required>
+                        <input name="last_name" type="text" class="form-control" placeholder='{__("Last name (optional)")}'>
                     </div>
+                    <small class="form-text text-muted">{__("First and last name are optional. Without them, your profile shows your username")}</small>
                 </div>
                 <div class="form-group">
                     <div class="input-group">

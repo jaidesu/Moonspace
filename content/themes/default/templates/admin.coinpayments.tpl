@@ -48,7 +48,7 @@
                                     <img class="tbl-image" src="{$transaction['user_picture']}">
                                     <br>
                                     <span class="badge badge-pill badge-lg badge-light">
-                                        {if $system['show_usernames_enabled']}{$transaction['user_name']}{else}{$transaction['user_firstname']} {$transaction['user_lastname']}{/if}
+                                        {$transaction|display_name}
                                     </span>
                                 </a>
                             </td>

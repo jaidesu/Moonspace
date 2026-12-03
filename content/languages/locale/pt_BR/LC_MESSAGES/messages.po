@@ -16528,3 +16528,15 @@ msgstr "Ver documentos de verificação"
 
 msgid "jobs"
 msgstr "vagas"
+
+msgid "First name (optional)"
+msgstr "Nome (opcional)"
+
+msgid "Last name (optional)"
+msgstr "Sobrenome (opcional)"
+
+msgid "First and last name are optional. Without them, your profile shows your username"
+msgstr "Nome e sobrenome são opcionais. Sem eles, seu perfil aparece com o seu nome de usuário"
+
+msgid "To use a last name, please also fill in your first name"
+msgstr "Para usar um sobrenome, preencha também o nome"

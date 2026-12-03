@@ -284,7 +284,7 @@
                                         <ul class="float-left mr20">
                                             {foreach $profile['mutual_friends'] as $mutual_friend}
                                                 <li>
-                                                    <a data-toggle="tooltip" data-placement="top" title="{if $system['show_usernames_enabled']}{$mutual_friend['user_name']}{else}{$mutual_friend['user_firstname']} {$mutual_friend['user_lastname']}{/if}" class="post-avatar-picture" href="{$system['system_url']}/{$mutual_friend['user_name']}" style="background-image:url({$mutual_friend['user_picture']});">
+                                                    <a data-toggle="tooltip" data-placement="top" title="{$mutual_friend|display_name}" class="post-avatar-picture" href="{$system['system_url']}/{$mutual_friend['user_name']}" style="background-image:url({$mutual_friend['user_picture']});">
                                                     </a>
                                                 </li>
                                                 {if $mutual_friend@index > 3}{break}{/if}
@@ -810,7 +810,7 @@
                                                     <a class="user-box" href="{$system['system_url']}/{$_friend['user_name']}">
                                                         <img src="{$_friend['user_picture']}" />
                                                         <div class="name">
-                                                            {if $system['show_usernames_enabled']}{$_friend['user_name']}{else}{$_friend['user_firstname']} {$_friend['user_lastname']}{/if}
+                                                            {$_friend|display_name}
                                                         </div>
                                                     </a>
                                                 </div>

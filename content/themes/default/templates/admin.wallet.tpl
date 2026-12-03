@@ -170,7 +170,7 @@
                                 <td>
                                     <a target="_blank" href="{$system['system_url']}/{$row['user_name']}">
                                         <img class="tbl-image" src="{$row['user_picture']}">
-                                        {if $system['show_usernames_enabled']}{$row['user_name']}{else}{$row['user_firstname']} {$row['user_lastname']}{/if}
+                                        {$row|display_name}
                                     </a>
                                 </td>
                                 <td>{print_money($row['amount'])}</td>

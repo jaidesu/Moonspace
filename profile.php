@@ -48,7 +48,7 @@ try {
 		redirect('/' . $profile['user_name']);
 	}
 	/* get profile name */
-	$profile['name'] = ($system['show_usernames_enabled']) ? $profile['user_name'] : $profile['user_firstname'] . " " . $profile['user_lastname'];
+	$profile['name'] = get_user_display_name($profile);
 	/* get profile picture */
 	$profile['user_picture_default'] = ($profile['user_picture']) ? false : true;
 	$profile['user_picture'] = get_picture($profile['user_picture'], $profile['user_gender']);

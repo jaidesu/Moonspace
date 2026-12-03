@@ -12,7 +12,7 @@
                     {if $system['show_usernames_enabled']}
                         {$profile['user_name']}
                     {else}
-                        {$profile['user_firstname']} {$profile['user_lastname']}
+                        {$profile|fullname}
                     {/if}
                 </a>
                 {if $profile['user_verified']}
@@ -91,7 +91,7 @@
                 <!-- follow -->
 
                 <!-- message -->
-                <button type="button" class="btn btn-sm btn-primary js_message-start" data-uid="{$profile['user_id']}" data-name="{if $system['show_usernames_enabled']}{$profile['user_name']}{else}{$profile['user_firstname']} {$profile['user_lastname']}{/if}" data-link="{$profile['user_name']}">
+                <button type="button" class="btn btn-sm btn-primary js_message-start" data-uid="{$profile['user_id']}" data-name="{$profile|display_name}" data-link="{$profile['user_name']}">
                     <i class="fa fa-comments mr5"></i>{__("Message")}
                 </button>
                 <!-- message -->

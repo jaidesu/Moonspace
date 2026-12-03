@@ -178,7 +178,7 @@
                                                                     {if $system['show_usernames_enabled']}
                                                                         {$transaction['user_name']}
                                                                     {else}
-                                                                        {$transaction['user_firstname']} {$transaction['user_lastname']}
+                                                                        {$transaction|fullname}
                                                                     {/if}
                                                                 </a>
                                                             {elseif $transaction['node_type'] == "recharge"}

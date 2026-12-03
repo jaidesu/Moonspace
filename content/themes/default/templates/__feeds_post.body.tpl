@@ -194,7 +194,7 @@
                         {if $_post['user_type'] == "user" && !$_post['is_anonymous']}
                             <div class="dropdown-item pointer js_hide-author" data-author-id="{$_post['user_id']}" data-author-name="{$_post['post_author_name']}">
                                 <div class="action">
-                                    <i class="fa fa-minus-circle fa-fw"></i> {__("Unfollow")} {if $system['show_usernames_enabled']}{$_post['user_name']}{else}{$_post['user_firstname']}{/if}
+                                    <i class="fa fa-minus-circle fa-fw"></i> {__("Unfollow")} {$_post|short_name}
                                 </div>
                                 <div class="action-desc">{__("Stop seeing posts but stay friends")}</div>
                             </div>

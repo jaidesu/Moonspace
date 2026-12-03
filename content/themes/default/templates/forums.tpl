@@ -121,7 +121,7 @@
                                     {if $system['show_usernames_enabled']}
                                         {$_user['user_name']}
                                     {else}
-                                        {$_user['user_firstname']} {$_user['user_lastname']}
+                                        {$_user|fullname}
                                     {/if}
                                 </a>
                                 {if !$_user@last}, {/if}

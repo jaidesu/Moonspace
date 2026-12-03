@@ -65,7 +65,7 @@
                     <div class="text-center">
                         <img class="img-thumbnail rounded-circle user-profile-picture" src="{$user->_data['user_picture']}" width="99" height="99">
                     </div>
-                    <h3 class="mtb20 text-center"><span class="text-primary">{$user->_data['user_firstname']} {$user->_data['user_lastname']}</span></h3>
+                    <h3 class="mtb20 text-center"><span class="text-primary">{$user->_data|fullname}</span></h3>
                     <!-- welcome -->
 
                     <!-- information & sessions -->

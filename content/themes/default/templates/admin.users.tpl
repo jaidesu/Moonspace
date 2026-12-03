@@ -24,7 +24,7 @@
         {/if}
         <i class="fa fa-user mr10"></i>{__("Users")}
         {if $sub_view != "" && $sub_view != "edit"} &rsaquo; {__($sub_view|capitalize)}{/if}
-        {if $sub_view == "edit"} &rsaquo; {$data['user_firstname']} {$data['user_lastname']}{/if}
+        {if $sub_view == "edit"} &rsaquo; {$data|fullname}{/if}
     </div>
 
     {if $sub_view == "" || $sub_view == "admins" || $sub_view == "moderators" || $sub_view == "online" || $sub_view == "banned" || $sub_view == "find"}
@@ -101,7 +101,7 @@
                                     <td>
                                         <a target="_blank" href="{$system['system_url']}/{$row['user_name']}">
                                             <img class="tbl-image" src="{$row['user_picture']}">
-                                            {$row['user_firstname']} {$row['user_lastname']}
+                                            {$row|fullname}
                                         </a>
                                     </td>
                                     <td>
@@ -437,12 +437,12 @@
                         <div class="pl-md-4">
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="form-control-label">{__("First Name")}</label>
+                                    <label class="form-control-label">{__("First name (optional)")}</label>
                                     <input class="form-control" name="user_firstname" value="{$data['user_firstname']}">
                                 </div>
 
                                 <div class="form-group col-md-6">
-                                    <label class="form-control-label">{__("Last Name")}</label>
+                                    <label class="form-control-label">{__("Last name (optional)")}</label>
                                     <input class="form-control" name="user_lastname" value="{$data['user_lastname']}">
                                 </div>
                             </div>

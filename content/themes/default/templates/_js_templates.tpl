@@ -551,7 +551,7 @@
                     <ul>
                         {foreach $sidebar_friends as $_user}
                             <li class="feeds-item">
-                                <div class="data-container clickable small js_message-start" data-uid="{$_user['user_id']}" data-name="{if $system['show_usernames_enabled']}{$_user['user_name']}{else}{$_user['user_firstname']} {$_user['user_lastname']}{/if}" data-link="{$_user['user_name']}">
+                                <div class="data-container clickable small js_message-start" data-uid="{$_user['user_id']}" data-name="{$_user|display_name}" data-link="{$_user['user_name']}">
                                     <div class="data-avatar">
                                         <img src="{$_user['user_picture']}" alt="">
                                     </div>
@@ -564,7 +564,7 @@
                                                 {if $system['show_usernames_enabled']}
                                                     {$_user['user_name']}
                                                 {else}
-                                                    {$_user['user_firstname']} {$_user['user_lastname']}
+                                                    {$_user|fullname}
                                                 {/if}
                                             </strong>
                                             {if $system['chat_status_enabled'] && !$_user['user_is_online']}
@@ -1039,7 +1039,7 @@
             <div class="modal-header">
                 <h6 class="modal-title">
                     <i class="fa fa-gift mr5"></i>
-                    {if $system['show_usernames_enabled']}{$gift['user_name']}{else}{$gift['user_firstname']} {$gift['user_lastname']}{/if} {__("sent you a gift")}
+                    {$gift|display_name} {__("sent you a gift")}
                 </h6>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
                     <span aria-hidden="true">&times;</span>

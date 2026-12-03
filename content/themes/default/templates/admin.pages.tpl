@@ -120,7 +120,7 @@
                                     <td>
                                         <a target="_blank" href="{$system['system_url']}/{$row['user_name']}">
                                             <img class="tbl-image" src="{$row['user_picture']}">
-                                            {if $system['show_usernames_enabled']}{$row['user_name']}{else}{$row['user_firstname']} {$row['user_lastname']}{/if}
+                                            {$row|display_name}
                                         </a>
                                     </td>
                                     <td>{$row['page_likes']}</td>
@@ -202,7 +202,7 @@
                             <div class="col-md-9">
                                 <a target="_blank" href="{$system['system_url']}/{$data['user_name']}">
                                     <img class="tbl-image" src="{$data['user_picture']}">
-                                    {if $system['show_usernames_enabled']}{$data['user_name']}{else}{$data['user_firstname']} {$data['user_lastname']}{/if}
+                                    {$data|display_name}
                                 </a>
                                 <a target="_blank" data-toggle="tooltip" data-placement="top" title='{__("Edit")}' href="{$system['system_url']}/{$control_panel['url']}/users/edit/{$data['user_id']}" class="btn btn-sm btn-light btn-icon btn-rounded ml10">
                                     <i class="fa fa-pencil-alt"></i>

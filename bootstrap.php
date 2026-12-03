@@ -237,6 +237,12 @@ $smarty->loadFilter('output', 'trimwhitespace');
 $smarty->registerPlugin('modifier', 'date_br', 'format_date_br');
 /* números no padrão brasileiro: {$n|number_format} -> 1.234 e {$n|number_format:2} -> 1.234,56 */
 $smarty->registerPlugin('modifier', 'number_format', 'format_number_br');
+/* nome da pessoa (nome e sobrenome são opcionais; sem nome, vale o nome de usuário):
+   {$user|display_name} respeita "mostrar nomes de usuário", {$user|fullname} é o nome completo
+   e {$user|short_name} o primeiro nome */
+$smarty->registerPlugin('modifier', 'display_name', 'get_user_display_name');
+$smarty->registerPlugin('modifier', 'fullname', 'get_user_fullname');
+$smarty->registerPlugin('modifier', 'short_name', 'get_user_short_name');
 if (DEBUGGING) {
     /* templates read optional vars freely: PHP 8 turned those notices into warnings, mute them only while rendering */
     $smarty->error_reporting = E_ALL & ~E_NOTICE & ~E_WARNING & ~E_DEPRECATED & ~E_USER_DEPRECATED;

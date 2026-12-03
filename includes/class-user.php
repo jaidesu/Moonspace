@@ -38,7 +38,7 @@ class User
             if ($get_user->num_rows > 0) {
                 $this->_data = $get_user->fetch_assoc();
                 /* prepare full name */
-                $this->_data['name'] = ($system['show_usernames_enabled']) ? $this->_data['user_name'] : $this->_data['user_firstname'] . " " . $this->_data['user_lastname'];
+                $this->_data['name'] = get_user_display_name($this->_data);
                 /* check unusual login */
                 if ($system['unusual_login_enabled']) {
                     if ($this->_data['user_browser'] != get_user_browser() || $this->_data['user_os'] != get_user_os() || $this->_data['user_ip'] != get_user_ip()) {
@@ -889,7 +889,7 @@ class User
                 if ($mentioned) {
                     $mention_item['id'] = $user['user_id'];
                     $mention_item['img'] = $user['user_picture'];
-                    $mention_item['label'] = ($system['show_usernames_enabled']) ? $user['user_name'] : $user['user_firstname'] . " " . $user['user_lastname'];
+                    $mention_item['label'] = get_user_display_name($user);
                     $mention_item['value'] = "[" . $user['user_name'] . "]";
                     $users[] = $mention_item;
                 } else {
@@ -1038,7 +1038,7 @@ class User
                 $user['user_picture'] = get_picture($user['user_picture'], $user['user_gender']);
                 /* get the connection between the viewer & the target */
                 $user['connection'] = $this->connection($user['user_id']);
-                $user['sort'] = ($system['show_usernames_enabled']) ? $user['user_name'] : $user['user_firstname'];
+                $user['sort'] = get_user_short_name($user);
                 $user['type'] = 'user';
                 $results[] = $user;
             }
@@ -2299,7 +2299,7 @@ class User
                 /* prepare notification name & picture */
                 if ($notification['from_user_type'] == "user") {
                     $notification['user_picture'] = get_picture($notification['user_picture'], $notification['user_gender']);
-                    $notification['name'] = ($system['show_usernames_enabled']) ? $notification['user_name'] : $notification['user_firstname'] . " " . $notification['user_lastname'];
+                    $notification['name'] = get_user_display_name($notification);
                 } else {
                     $notification['user_picture'] = get_picture($notification['page_picture'], "page");
                     $notification['name'] = $notification['page_title'];
@@ -2735,7 +2735,7 @@ class User
         if ($system['email_notifications'] || $system['onesignal_notification_enabled']) {
             /* prepare receiver */
             $receiver = $get_receiver->fetch_assoc();
-            $receiver['name'] = ($system['show_usernames_enabled']) ? $receiver['user_name'] : $receiver['user_firstname'] . " " . $receiver['user_lastname'];
+            $receiver['name'] = get_user_display_name($receiver);
         }
         /* insert notification */
         $db->query(sprintf("INSERT INTO notifications (to_user_id, from_user_id, from_user_type, action, node_type, node_url, notify_id, message, time) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)", secure($to_user_id, 'int'), secure($from_user_id, 'int'), secure($from_user_type), secure($action), secure($node_type), secure($node_url), secure($notify_id), secure($message), secure($date))) or _error("SQL_ERROR_THROWEN");
@@ -3423,7 +3423,7 @@ class User
                     if ($conversation['typing_name_list']) {
                         $conversation['typing_name_list'] .= ", ";
                     }
-                    $conversation['typing_name_list'] .= html_entity_decode(($system['show_usernames_enabled']) ? $recipient['user_name'] : $recipient['user_firstname'], ENT_QUOTES);
+                    $conversation['typing_name_list'] .= html_entity_decode(get_user_short_name($recipient), ENT_QUOTES);
                 }
             }
             /* prepare seen recipients */
@@ -3431,10 +3431,10 @@ class User
                 if ($conversation['seen_name_list']) {
                     $conversation['seen_name_list'] .= ", ";
                 }
-                $conversation['seen_name_list'] .= html_entity_decode(($system['show_usernames_enabled']) ? $recipient['user_name'] : $recipient['user_firstname'], ENT_QUOTES);
+                $conversation['seen_name_list'] .= html_entity_decode(get_user_short_name($recipient), ENT_QUOTES);
             }
             /* prepare conversation name_list */
-            $conversation['name_list'] .= html_entity_decode(($system['show_usernames_enabled']) ? $recipient['user_name'] : $recipient['user_firstname'], ENT_QUOTES);
+            $conversation['name_list'] .= html_entity_decode(get_user_short_name($recipient), ENT_QUOTES);
             if ($i < $recipients_num) {
                 $conversation['name_list'] .= ", ";
             }
@@ -3448,9 +3448,9 @@ class User
             $conversation['picture_left'] = $conversation['recipients'][0]['user_picture'];
             $conversation['picture_right'] = $conversation['recipients'][1]['user_picture'];
             if ($recipients_num > 2) {
-                $conversation['name'] = html_entity_decode(($system['show_usernames_enabled']) ? $conversation['recipients'][0]['user_name'] : $conversation['recipients'][0]['user_firstname'], ENT_QUOTES) . ", " . html_entity_decode(($system['show_usernames_enabled']) ? $conversation['recipients'][1]['user_name'] : $conversation['recipients'][1]['user_firstname'], ENT_QUOTES) . " & " . ($recipients_num - 2) . " " . __("more");
+                $conversation['name'] = html_entity_decode(get_user_short_name($conversation['recipients'][0]), ENT_QUOTES) . ", " . html_entity_decode(get_user_short_name($conversation['recipients'][1]), ENT_QUOTES) . " & " . ($recipients_num - 2) . " " . __("more");
             } else {
-                $conversation['name'] = html_entity_decode(($system['show_usernames_enabled']) ? $conversation['recipients'][0]['user_name'] : $conversation['recipients'][0]['user_firstname'], ENT_QUOTES) . " & " . html_entity_decode(($system['show_usernames_enabled']) ? $conversation['recipients'][1]['user_name'] : $conversation['recipients'][1]['user_firstname'], ENT_QUOTES);
+                $conversation['name'] = html_entity_decode(get_user_short_name($conversation['recipients'][0]), ENT_QUOTES) . " & " . html_entity_decode(get_user_short_name($conversation['recipients'][1]), ENT_QUOTES);
             }
         } else {
             /* one recipient */
@@ -3458,8 +3458,8 @@ class User
             $conversation['user_id'] = $conversation['recipients'][0]['user_id'];
             $conversation['link'] = $conversation['recipients'][0]['user_name'];
             $conversation['picture'] = $conversation['recipients'][0]['user_picture'];
-            $conversation['name'] = html_entity_decode(($system['show_usernames_enabled']) ? $conversation['recipients'][0]['user_name'] : $conversation['recipients'][0]['user_firstname'] . " " . $conversation['recipients'][0]['user_lastname'], ENT_QUOTES);
-            $conversation['name_html'] = popover($conversation['recipients'][0]['user_id'], $conversation['recipients'][0]['user_name'], ($system['show_usernames_enabled']) ? $conversation['recipients'][0]['user_name'] : $conversation['recipients'][0]['user_firstname'] . " " . $conversation['recipients'][0]['user_lastname']);
+            $conversation['name'] = html_entity_decode(get_user_display_name($conversation['recipients'][0]), ENT_QUOTES);
+            $conversation['name_html'] = popover($conversation['recipients'][0]['user_id'], $conversation['recipients'][0]['user_name'], get_user_display_name($conversation['recipients'][0]));
         }
         /* get total number of messages */
         $conversation['total_messages'] = $this->get_conversation_total_messages($conversation_id);
@@ -3589,7 +3589,7 @@ class User
             }
             foreach ($conversation['recipients'] as $recipient) {
                 if ($this->blocked($recipient['user_id'])) {
-                    $recipient_name = ($system['show_usernames_enabled']) ? $recipient['user_name'] : $recipient['user_firstname'] . " " . $recipient['user_lastname'];
+                    $recipient_name = get_user_display_name($recipient);
                     modal("MESSAGE", __("Message"), __("You aren't allowed to message") . " " . $recipient_name);
                 }
             }
@@ -3863,7 +3863,7 @@ class User
             return false;
         }
         $call = $get_new_calls->fetch_assoc();
-        $call['caller_name'] = ($system['show_usernames_enabled']) ? $call['user_name'] : $call['user_firstname'] . " " . $call['user_lastname'];
+        $call['caller_name'] = get_user_display_name($call);
         $call['caller_picture'] = get_picture($call['user_picture'], $call['user_gender']);
         return $call;
     }
@@ -4366,7 +4366,7 @@ class User
         $get_user = $db->query(sprintf("SELECT user_id, user_name, user_firstname, user_lastname FROM users WHERE user_name = %s", secure($matches[1]))) or _error("SQL_ERROR_THROWEN");
         if ($get_user->num_rows > 0) {
             $user = $get_user->fetch_assoc();
-            $replacement = popover($user['user_id'], $user['user_name'], ($system['show_usernames_enabled']) ? $user['user_name'] : $user['user_firstname'] . " " . $user['user_lastname']);
+            $replacement = popover($user['user_id'], $user['user_name'], get_user_display_name($user));
         } else {
             $replacement = $matches[0];
         }
@@ -4591,7 +4591,7 @@ class User
             while ($_story = $get_stories->fetch_assoc()) {
                 $story['id'] = $_story['story_id'];
                 $story['photo'] = get_picture($_story['user_picture'], $_story['user_gender']);
-                $story['name'] = ($system['show_usernames_enabled']) ? $_story['user_name'] : $_story['user_firstname'] . " " . $_story['user_lastname'];
+                $story['name'] = get_user_display_name($_story);
                 $story['lastUpdated'] = strtotime($_story['time']);
                 $story['items'] = [];
                 /* get story media items */
@@ -4710,7 +4710,7 @@ class User
             $post['in_wall'] = 1;
             $post['wall_id'] = $args['id'];
             $post['wall_username'] = $_user['user_name'];
-            $post['wall_fullname'] = ($system['show_usernames_enabled']) ? $_user['user_name'] : $_user['user_firstname'] . " " . $_user['user_lastname'];
+            $post['wall_fullname'] = get_user_display_name($_user);
         } elseif ($args['handle'] == "page") {
             /* check if the page is valid */
             $check_page = $db->query(sprintf("SELECT * FROM pages WHERE page_id = %s", secure($args['id'], 'int'))) or _error("SQL_ERROR_THROWEN");
@@ -6063,7 +6063,7 @@ class User
             /* user */
             $post['post_author_picture'] = get_picture($post['user_picture'], $post['user_gender']);
             $post['post_author_url'] = $system['system_url'] . '/' . $post['user_name'];
-            $post['post_author_name'] = ($system['show_usernames_enabled']) ? $post['user_name'] : $post['user_firstname'] . " " . $post['user_lastname'];
+            $post['post_author_name'] = get_user_display_name($post);
             $post['post_author_verified'] = $post['user_verified'];
             $post['pinned'] = ((!$post['in_group'] && !$post['in_event'] && $post['post_id'] == $post['user_pinned_post']) || ($post['in_group'] && $post['post_id'] == $post['group_pinned_post']) || ($post['in_event'] && $post['post_id'] == $post['event_pinned_post'])) ? true : false;
             if ($system['posts_online_status']) {
@@ -6117,7 +6117,7 @@ class User
                 }
                 $wall_user = $get_wall_user->fetch_assoc();
                 $post['wall_username'] = $wall_user['user_name'];
-                $post['wall_fullname'] = ($system['show_usernames_enabled']) ? $wall_user['user_name'] : $wall_user['user_firstname'] . " " . $wall_user['user_lastname'];
+                $post['wall_fullname'] = get_user_display_name($wall_user);
             }
 
             /* check if viewer [reacted|saved] this post */
@@ -7562,7 +7562,7 @@ class User
                 $comment['author_id'] = $comment['user_id'];
                 $comment['author_picture'] = get_picture($comment['user_picture'], $comment['user_gender']);
                 $comment['author_url'] = $system['system_url'] . '/' . $comment['user_name'];
-                $comment['author_name'] = ($system['show_usernames_enabled']) ? $comment['user_name'] : $comment['user_firstname'] . " " . $comment['user_lastname'];
+                $comment['author_name'] = get_user_display_name($comment);
                 $comment['author_verified'] = $comment['user_verified'];
             } else {
                 /* page type */
@@ -7687,7 +7687,7 @@ class User
                 $reply['author_picture'] = get_picture($reply['user_picture'], $reply['user_gender']);
                 $reply['author_url'] = $system['system_url'] . '/' . $reply['user_name'];
                 $reply['author_user_name'] = $reply['user_name'];
-                $reply['author_name'] = ($system['show_usernames_enabled']) ? $reply['user_name'] : $reply['user_firstname'] . " " . $reply['user_lastname'];
+                $reply['author_name'] = get_user_display_name($reply);
                 $reply['author_verified'] = $reply['user_verified'];
             } else {
                 /* page type */
@@ -11021,7 +11021,7 @@ class User
             return false;
         }
         $thread['user_picture'] = get_picture($thread['user_picture'], $thread['user_gender']);
-        $thread['user_fullname'] = ($system['show_usernames_enabled']) ? $thread['user_name'] : $thread['user_firstname'] . " " . $thread['user_lastname'];
+        $thread['user_fullname'] = get_user_display_name($thread);
         $thread['title_url'] = get_url_text($thread['title']);
         /* parse text */
         $thread['parsed_text'] = htmlspecialchars_decode($thread['text'], ENT_QUOTES);
@@ -11248,7 +11248,7 @@ class User
             }
             while ($reply = $get_replies->fetch_assoc()) {
                 $reply['user_picture'] = get_picture($reply['user_picture'], $reply['user_gender']);
-                $reply['user_fullname'] = ($system['show_usernames_enabled']) ? $reply['user_name'] : $reply['user_firstname'] . " " . $reply['user_lastname'];
+                $reply['user_fullname'] = get_user_display_name($reply);
                 /* parse text */
                 $reply['parsed_text'] = htmlspecialchars_decode($reply['text'], ENT_QUOTES);
                 $reply['text_snippet'] = get_snippet_text($reply['text']);
@@ -14972,26 +14972,10 @@ class User
                 break;
 
             case 'basic':
-                /* validate firstname */
-                if (is_empty($args['firstname'])) {
-                    throw new Exception(__("You must enter first name"));
-                }
-                if (!valid_name($args['firstname'])) {
-                    throw new Exception(__("First name contains invalid characters"));
-                }
-                if (strlen($args['firstname']) < $system['name_min_length']) {
-                    throw new Exception(__("First name must be at least") . " " . $system['name_min_length'] . " " . __("characters long. Please try another"));
-                }
-                /* validate lastname */
-                if (is_empty($args['lastname'])) {
-                    throw new Exception(__("You must enter last name"));
-                }
-                if (!valid_name($args['lastname'])) {
-                    throw new Exception(__("Last name contains invalid characters"));
-                }
-                if (strlen($args['lastname']) < $system['name_min_length']) {
-                    throw new Exception(__("Last name must be at least") . " " . $system['name_min_length'] . " " . __("characters long. Please try another"));
-                }
+                /* validate names (optional: without them the profile shows the username) */
+                $args['firstname'] = clean_user_name($args['firstname']);
+                $args['lastname'] = clean_user_name($args['lastname']);
+                validate_user_names($args['firstname'], $args['lastname']);
                 /* validate gender */
                 if (!$this->check_gender($args['gender'])) {
                     throw new Exception(__("Please select a valid gender"));
@@ -15396,7 +15380,10 @@ class User
         }
         /* check IP */
         $this->_check_ip();
-        if (is_empty($args['first_name']) || is_empty($args['last_name']) || is_empty($args['username']) || is_empty($args['password'])) {
+        /* first and last name are optional: without them the profile shows the username */
+        $args['first_name'] = clean_user_name($args['first_name'] ?? '');
+        $args['last_name'] = clean_user_name($args['last_name'] ?? '');
+        if (is_empty($args['username']) || is_empty($args['password'])) {
             throw new Exception(__("You must fill in all of the fields"));
         }
         if (!valid_username($args['username'])) {
@@ -15428,18 +15415,7 @@ class User
         if (strlen($args['password']) < 6) {
             throw new Exception(__("Your password must be at least 6 characters long. Please try another"));
         }
-        if (!valid_name($args['first_name'])) {
-            throw new Exception(__("Your first name contains invalid characters"));
-        }
-        if (strlen($args['first_name']) < $system['name_min_length']) {
-            throw new Exception(__("Your first name must be at least") . " " . $system['name_min_length'] . " " . __("characters long. Please try another"));
-        }
-        if (!valid_name($args['last_name'])) {
-            throw new Exception(__("Your last name contains invalid characters"));
-        }
-        if (strlen($args['last_name']) < $system['name_min_length']) {
-            throw new Exception(__("Your last name must be at least") . " " . $system['name_min_length'] . " " . __("characters long. Please try another"));
-        }
+        validate_user_names($args['first_name'], $args['last_name']);
         if (!$this->check_gender($args['gender'])) {
             throw new Exception(__("Please select a valid gender"));
         }
@@ -15498,7 +15474,7 @@ class User
             if ($system['activation_type'] == "email") {
                 /* prepare activation email */
                 $subject = __("Just one more step to get started on") . " " . $system['system_title'];
-                $body = get_email_template("activation_email", $subject, ["first_name" => $args['first_name'], "last_name" => $args['last_name'], "email_verification_code" => $email_verification_code]);
+                $body = get_email_template("activation_email", $subject, ["name" => get_user_fullname(['user_firstname' => $args['first_name'], 'user_lastname' => $args['last_name'], 'user_name' => $args['username']]), "email_verification_code" => $email_verification_code]);
                 /* send email */
                 if (!_email($args['email'], $subject, $body['html'], $body['plain'])) {
                     throw new Exception(__("Activation email could not be sent") . ", " . __("But you can login now"));
@@ -15859,7 +15835,10 @@ class User
         }
         /* check IP */
         $this->_check_ip();
-        if (is_empty($first_name) || is_empty($last_name) || is_empty($username) || is_empty($email) || is_empty($password)) {
+        /* first and last name are optional: without them the profile shows the username */
+        $first_name = clean_user_name($first_name);
+        $last_name = clean_user_name($last_name);
+        if (is_empty($username) || is_empty($email) || is_empty($password)) {
             throw new Exception(__("You must fill in all of the fields"));
         }
         if (!valid_username($username)) {
@@ -15880,18 +15859,7 @@ class User
         if (strlen($password) < 6) {
             throw new Exception(__("Your password must be at least 6 characters long. Please try another"));
         }
-        if (!valid_name($first_name)) {
-            throw new Exception(__("Your first name contains invalid characters"));
-        }
-        if (strlen($first_name) < $system['name_min_length']) {
-            throw new Exception(__("Your first name must be at least") . " " . $system['name_min_length'] . " " . __("characters long. Please try another"));
-        }
-        if (!valid_name($last_name)) {
-            throw new Exception(__("Your last name contains invalid characters"));
-        }
-        if (strlen($last_name) < $system['name_min_length']) {
-            throw new Exception(__("Your last name must be at least") . " " . $system['name_min_length'] . " " . __("characters long. Please try another"));
-        }
+        validate_user_names($first_name, $last_name);
         if (!$this->check_gender($gender)) {
             throw new Exception(__("Please select a valid gender"));
         }

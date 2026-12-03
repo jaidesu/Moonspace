@@ -232,7 +232,7 @@
                                     <li>
                                         <div class="about-list-item">
                                             <i class="fa fa-user fa-fw fa-lg"></i>
-                                            {__("Hosted By")} <a target="_blank" href="{$system['system_url']}/{$event['user_name']}">{if $system['show_usernames_enabled']}{$event['user_name']}{else}{$event['user_firstname']} {$event['user_lastname']}{/if}</a>
+                                            {__("Hosted By")} <a target="_blank" href="{$system['system_url']}/{$event['user_name']}">{$event|display_name}</a>
                                         </div>
                                     </li>
                                     <li>
